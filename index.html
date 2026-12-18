@@ -1,0 +1,762 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hao Yu Campers Кыргызстан</title>
+<meta name="claude:search" content="Сайт официального представителя Hao Yu Campers в Кыргызстане: съёмные жилые модули (кемперы) для пикапов. Тёмный сайт с фото цветов и отделки, моделями 2100, 2300, версией под RamBox и модулем на раму (flatbed), комплектацией, письмом завода о представительстве, подбором под пикап, видео о снятии модуля, этапами поставки по ЕАЭС, частыми вопросами и контактами. Похож на сайт дилера автодомов.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<!--
+  ДАННЫЕ САЙТА. Контакты, корпуса и комплектации живут здесь, разметку трогать не нужно.
+  Новый корпус = объект в "models". Новая комплектация = объект в "trims" (общие для всех корпусов).
+  Позже блок можно вынести в models.json и подгружать через fetch().
+-->
+<script type="application/json" id="site-data">
+{
+  "videos": [
+    { "title": "Как модуль ставится на пикап", "url": "https://youtube.com/shorts/vjOh4lXpkwg" },
+    { "title": "Hao Yu 2300: съёмный модуль на пикапе", "url": "https://youtube.com/shorts/nn_jm82J6XY" },
+    { "title": "Hao Yu 2100: обзор", "url": "https://youtube.com/shorts/mS9WRl9z_7g" },
+    { "title": "Hao Yu Flatbed: модуль на раме", "url": "https://youtube.com/shorts/JClMS3Bv8cM" }
+  ],
+  "contacts": {
+    "whatsapp": "+996 503 180 006",
+    "telegram": "haoyukg",
+    "city": "Бишкек, Кыргызстан"
+  },
+  "trims": [
+    { "id": "y2026", "label": "Комплектация 2026", "items": [
+      "Двунаправленный инвертор 220 В Renogy",
+      "Зарядное DC-DC с MPPT Renogy",
+      "Кондиционер на крыше Truma, 12 000 BTU, 220 В",
+      "Газовый водонагреватель",
+      "Воздушный дизельный отопитель",
+      "Электроопоры для снятия модуля"
+    ]}
+  ],
+  "models": [
+    {
+      "id": "hy-2100",
+      "name": "Hao Yu 2100",
+      "fits": "Среднеразмерные пикапы: Toyota Hilux, Ford Ranger, Isuzu D-Max, VW Amarok, Mitsubishi L200, SsangYong Musso.",
+      "layout": "img/m/2100-plan.webp",
+      "renders": [{"src": "img/m/2100-hilux.webp", "label": "Toyota Hilux"}, {"src": "img/m/2100-ranger.webp", "label": "Ford Ranger"}, {"src": "img/m/2100-dmax.webp", "label": "Isuzu D-Max"}, {"src": "img/m/2100-amarok.webp", "label": "VW Amarok"}, {"src": "img/m/2100-l200.webp", "label": "Mitsubishi L200"}, {"src": "img/m/2100-musso.webp", "label": "SsangYong Musso"}],
+      "specs": [
+        ["Общая длина", "3 700 мм"],
+        ["Жилая часть", "2 100 мм"],
+        ["Спальник над кабиной", "1 600 мм"],
+        ["Ширина", "2 100 мм"],
+        ["Высота", "2 150 мм"],
+        ["Снаряжённая масса", "около 830 кг"]
+      ]
+    },
+    {
+      "id": "hy-2300",
+      "name": "Hao Yu 2300",
+      "fits": "Полноразмерные пикапы: RAM 1500/2500, Ford F-150/F-250, Toyota Tundra, Chevrolet Silverado, GMC Sierra. Есть версия с узким низом под кузов с RamBox.",
+      "layout": "img/m/2300-plan.webp",
+      "renders": [{"src": "img/m/2300-ram2500.webp", "label": "RAM 2500"}, {"src": "img/m/2300-f250.webp", "label": "Ford F-250"}, {"src": "img/m/2300-tundra.webp", "label": "Toyota Tundra"}, {"src": "img/m/2300-silverado.webp", "label": "Chevrolet Silverado 2500HD"}, {"src": "img/m/2300-sierra.webp", "label": "GMC Sierra 2500HD"}, {"src": "img/m/2300-f350.webp", "label": "Ford F-350"}],
+      "specs": [
+        ["Общая длина", "3 900 мм"],
+        ["Жилая часть", "2 300 мм"],
+        ["Спальник над кабиной", "1 600 мм"],
+        ["Ширина", "2 100 мм"],
+        ["Высота", "2 150 мм"],
+        ["Снаряжённая масса", "около 850 кг"]
+      ]
+    },
+    {
+      "id": "hy-rambox",
+      "name": "Hao Yu RamBox",
+      "fits": "RAM 1500 с ящиками RamBox в бортах. Низ модуля сужен под проём между ящиками, а широкая часть корпуса начинается выше бортов. Длина корпуса по кузову: 2100 для кузова 5'7\", 2300 для кузова 6'4\".",
+      "layout": "img/m/2300-plan.webp",
+      "renders": [{"src": "img/m/2300-ram2500.webp", "label": "RAM"}],
+      "specs": [
+        ["Низ модуля", "около 1 240 мм"],
+        ["Проём между RamBox", "1 270 мм"],
+        ["Корпус", "2100 или 2300"],
+        ["Ширина", "2 100 мм"],
+        ["Высота", "2 150 мм"],
+        ["Снаряжённая масса", "830–850 кг"]
+      ]
+    },
+    {
+      "id": "hy-flatbed",
+      "name": "Hao Yu Flatbed",
+      "fits": "Модуль на раму для пикапов и шасси, например УАЗ Профи, Toyota Land Cruiser 79, Ford F-350. Родной кузов снимается, модуль ставится на платформу, которую завод изготавливает под вашу раму. Длина, ширина и планировка подгоняются под машину.",
+      "layout": "img/m/2100-plan.webp",
+      "renders": [{"src": "img/m/flatbed-f150.webp", "label": "Ford F-350"}, {"src": "img/m/flatbed-side.webp", "label": "Ford Super Duty, вид сбоку"}, {"src": "img/m/flatbed-front.webp", "label": "Ford Super Duty, вид спереди"}, {"src": "img/m/flatbed-rear.webp", "label": "Ford Super Duty, вид сзади"}, {"src": "img/m/flatbed-trailer.webp", "label": "Ford Super Duty с прицепом"}],
+      "specs": [
+        ["Общая длина", "от 3 700 мм"],
+        ["Жилая часть", "от 2 100 мм"],
+        ["Спальник над кабиной", "1 600 мм"],
+        ["Ширина", "до 2 100 мм"],
+        ["Высота", "2 150 мм"],
+        ["Масса", "около 850 кг без платформы"]
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* Layout: строгая колонка на чёрном. Крупная фото-шапка, дальше секции с подписью слева и содержимым справа. Золото только в логотипе, кнопках и тонких маркерах. */
+:root {
+  --bg: #0b0b0c;
+  --bg-2: #121213;
+  --surface: #171718;
+  --line: #262523;
+  --fg: #f1eee8;
+  --muted: #9b968c;
+  --gold: #c39a4c;
+  --gold-hi: #d9b466;
+  --on-gold: #0b0b0c;
+  --f-display: "Exo 2", "Arial", system-ui, sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --w: 1160px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.hero { overflow: hidden; }
+.split-line { overflow: hidden; padding-bottom: .08em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bg); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+.wrap {
+  max-width: var(--w); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h2 { font: 700 clamp(1.6rem, 3.2vw, 2.4rem)/1.12 var(--f-display); letter-spacing: 0.005em; }
+h3 { font: 600 1.02rem/1.35 var(--f-body); }
+.label {
+  display: flex; align-items: center; gap: 12px;
+  font: 600 0.72rem/1 var(--f-body); text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted);
+}
+.label::before { content: ""; width: 24px; height: 2px; background: var(--gold); }
+.lead { color: var(--muted); max-width: 56ch; font-size: 1.02rem; }
+
+/* Header */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
+  background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; gap: 28px; padding-block: 14px; }
+.logo-sm { font: 700 1.15rem/1 var(--f-display); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+.logo-sm span { color: var(--gold); font-weight: 600; }
+nav.links { display: flex; gap: 26px; margin-left: auto; }
+nav.links a { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+nav.links a:hover { color: var(--fg); }
+@media (max-width: 900px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 700 0.86rem/1 var(--f-body); letter-spacing: 0.04em; text-decoration: none; cursor: pointer;
+  padding: 15px 24px; border: 1px solid transparent; border-radius: 2px; transition: background .15s, border-color .15s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-gold { background: var(--gold); color: var(--on-gold); }
+.btn-gold:hover { background: var(--gold-hi); }
+.btn-ghost { border-color: color-mix(in srgb, var(--fg) 30%, transparent); color: var(--fg); background: transparent; }
+.btn-ghost:hover { border-color: var(--fg); }
+.btn-sm { padding: 11px 16px; font-size: 0.8rem; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 90%, transparent) 38%, color-mix(in srgb, var(--bg) 30%, transparent) 75%, color-mix(in srgb, var(--bg) 10%, transparent));
+}
+@media (max-width: 760px) { .hero::after { background: linear-gradient(0deg, var(--bg) 10%, color-mix(in srgb, var(--bg) 80%, transparent) 60%, color-mix(in srgb, var(--bg) 50%, transparent)); } }
+.hero .wrap { position: relative; z-index: 1; padding-block: clamp(80px, 12vw, 148px) clamp(56px, 8vw, 96px); display: grid; gap: 28px; }
+.hero-logo { font: 700 clamp(2.4rem, 7vw, 4.6rem)/1 var(--f-display); letter-spacing: .02em; margin: 0; }
+.hero-logo span { display: block; font: 600 clamp(1rem, 2vw, 1.3rem)/1.3 var(--f-body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-top: 12px; }
+.hero h1 { font: 600 clamp(1.3rem, 2.4vw, 1.75rem)/1.35 var(--f-body); max-width: 30ch; }
+.rep { display: flex; align-items: center; gap: 12px; font-size: 0.92rem; color: var(--muted); }
+.rep b { color: var(--fg); font-weight: 600; }
+.rep::before { content: ""; width: 3px; height: 34px; background: var(--gold); flex: none; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.countries { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 0.78rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.countries span { display: inline-flex; align-items: center; gap: 8px; }
+.countries span::before { content: ""; width: 6px; height: 6px; background: var(--gold); }
+
+/* Sections */
+section { padding-block: clamp(64px, 9vw, 112px); }
+section + section { border-top: 1px solid var(--line); }
+.sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 960px) { .sec { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; } }
+.sec-head { display: grid; gap: 16px; align-content: start; }
+.sec-body { min-width: 0; }
+
+/* Models */
+.trim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-bottom: 22px; }
+.trim-bar .t { font-size: 0.86rem; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); }
+.seg button {
+  font: 600 0.82rem/1 var(--f-body); padding: 12px 18px; background: transparent; color: var(--muted);
+  border: 0; border-right: 1px solid var(--line); cursor: pointer;
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.model { border: 1px solid var(--line); background: var(--surface); display: grid; align-content: start; min-width: 0; }
+.model-plan { padding: 22px 20px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.model-plan img { width: 100%; height: auto; }
+.shot { background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--gold) 14%, var(--bg)) 0%, var(--bg) 70%); padding: 20px 16px 16px; border-bottom: 1px solid var(--line); }
+.shot img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.shot-cap { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.thumbs button { flex: none; width: 72px; height: 44px; padding: 3px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.thumbs button[aria-pressed="true"] { border-color: var(--gold); }
+.thumbs img { width: 100%; height: 100%; object-fit: contain; }
+.plan-img { border: 1px solid var(--line); background: #fff; }
+.plan-img img { width: 100%; height: auto; }
+.model-body { padding: 22px 22px 24px; display: grid; gap: 18px; }
+.model-name { font: 700 1.6rem/1 var(--f-display); letter-spacing: 0.01em; }
+.model-name span { color: var(--gold); }
+dl.specs { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+dl.specs div { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+dl.specs div:nth-child(odd) { padding-right: 12px; }
+dl.specs dt { font-size: 0.76rem; color: var(--muted); }
+dl.specs dd { margin: 0; font: 500 0.96rem/1.3 var(--f-mono); font-variant-numeric: tabular-nums; }
+.fits { color: var(--muted); font-size: 0.92rem; }
+.trim-head { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+.trim-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.trim-list li { display: flex; gap: 12px; font-size: 0.93rem; }
+.trim-list li::before { content: ""; flex: none; width: 8px; height: 2px; margin-top: .72em; background: var(--gold); }
+.model-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.price { font-size: 0.86rem; color: var(--muted); }
+.price b { color: var(--fg); font-weight: 600; }
+.note { margin-top: 18px; color: var(--muted); font-size: 0.88rem; max-width: 70ch; }
+
+/* Equipment */
+.equip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+@media (max-width: 640px) { .equip { grid-template-columns: minmax(0, 1fr); } }
+.eq { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.eq ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.eq li { font-size: 0.93rem; color: var(--muted); }
+.brand { font: 500 0.68rem/1 var(--f-mono); color: var(--gold-hi); margin-left: 6px; white-space: nowrap; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.gallery figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); position: relative; min-width: 0; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+.gallery figcaption { position: absolute; left: 0; bottom: 0; padding: 6px 10px; font-size: 0.74rem; font-weight: 600; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+@media (max-width: 640px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gallery.g3 figure:first-child { grid-column: span 2; } }
+.finish { display: grid; gap: 10px; } .finish + .finish { margin-top: 28px; } .finish h3 { font-size: 1rem; }
+
+/* Delivery */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps .n { font: 500 0.85rem/1.6 var(--f-mono); color: var(--gold); }
+.steps p { color: var(--muted); font-size: 0.93rem; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 32px; }
+.opt { border: 1px solid var(--line); padding: 22px; display: grid; gap: 8px; align-content: start; background: var(--surface); }
+.opt .tag { font: 500 0.7rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.opt p { color: var(--muted); font-size: 0.93rem; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 760px) { .about { grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; } }
+.facts { display: grid; }
+.fact { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.fact p { color: var(--muted); font-size: 0.93rem; }
+.letter img { width: 100%; height: auto; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); } a.letter { text-decoration: none; }
+.letter { border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); padding: 18px; display: grid; gap: 12px; align-content: start; }
+.letter .doc { aspect-ratio: 210 / 297; width: 100%; background: var(--fg); opacity: .9; display: grid; align-content: start; gap: 8px; padding: 20px 16px; }
+.letter .doc i { display: block; height: 4px; background: #cbc5b9; }
+.letter .doc i.s { width: 45%; } .letter .doc i.m { width: 75%; }
+.letter .doc i.h { width: 40%; height: 8px; background: #2b2a27; margin-bottom: 8px; }
+.letter p { font-size: 0.84rem; color: var(--muted); }
+
+/* FAQ */
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 400 1.4rem/1 var(--f-mono); color: var(--gold); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 18px; color: var(--muted); max-width: 64ch; font-size: 0.95rem; }
+
+/* Contacts */
+.ch-list { display: grid; gap: 10px; }
+.ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); }
+.ch .lbl { font: 600 0.7rem/1.2 var(--f-body); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.ch .val { font: 500 1rem/1.4 var(--f-mono); overflow-wrap: anywhere; user-select: all; }
+.ch .val.empty { color: var(--muted); font-family: var(--f-body); font-size: .9rem; user-select: auto; }
+.ch .go[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+
+
+/* Video, how-to, fit */
+.vids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.vid { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); min-width: 0; }
+.vid .play { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--on-gold); }
+.vid .play svg { width: 20px; height: 20px; margin-left: 3px; }
+.vid.soon { opacity: .55; pointer-events: none; }
+.vid.soon .play { background: var(--line); color: var(--muted); }
+.vid span { font-size: .8rem; color: var(--muted); }
+a.vid:hover { border-color: var(--gold); }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); }
+table.fit { width: 100%; border-collapse: collapse; font-size: .93rem; }
+table.fit th, table.fit td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.fit th { font-size: .76rem; color: var(--muted); font-weight: 600; background: var(--bg-2); }
+table.fit td b { color: var(--gold-hi); font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) { table.fit thead { display: none; } table.fit tr { display: grid; gap: 4px; padding: 14px; border-bottom: 1px solid var(--line); } table.fit td { border: 0; padding: 0; } table.fit td:last-child { color: var(--muted); } }
+.measure { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 32px; margin-top: 28px; }
+.power { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin-top: 28px; }
+
+footer { padding-block: 32px 52px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.84rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+footer img { height: 22px; width: auto; }
+
+.fab {
+  position: fixed; z-index: 45;
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: none; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+@media (max-width: 900px) { .fab { display: inline-flex; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo-sm" href="#top" aria-label="Hao Yu Campers Кыргызстан, наверх">HAO YU <span>KG</span></a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#models">Модели</a>
+      <a href="#equipment">Комплектация</a>
+      <a href="#how">Как устроен</a>
+      <a href="#fit">Подбор</a>
+      <a href="#delivery">Поставка</a>
+      <a href="#about">О компании</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-gold btn-sm js-wa" href="#contacts">Связаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img class="hero-img" src="img/hero.jpg" alt="Пикап с установленным жилым модулем">
+    <div class="wrap">
+      <p class="hero-logo">HAO YU CAMPERS<span>Кыргызстан</span></p>
+      <h1>Жилые модули для пикапов. Поставка под ключ в Кыргызстан, Казахстан, Россию и Беларусь.</h1>
+      <div class="rep"><span><b>Официальный представитель Hao Yu Campers</b><br>в Кыргызстане</span></div>
+      <div class="hero-actions">
+        <a class="btn btn-gold js-wa" href="#contacts">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+          Написать в WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#models">Модельный ряд</a>
+      </div>
+      <div class="countries"><span>Кыргызстан</span><span>Казахстан</span><span>Россия</span><span>Беларусь</span></div>
+    </div>
+  </div>
+
+  <section id="models">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Модельный ряд</span>
+        <h2>Модуль под вашу машину</h2>
+        <p class="lead">Hao Yu 2100 для среднеразмерных пикапов, Hao Yu 2300 для полноразмерных, версия RamBox для RAM с ящиками в бортах и Flatbed на раму вместо кузова. Все в комплектации 2026 года, размеры можно изменить под заказ.</p>
+      </div>
+      <div class="sec-body">
+        <div class="trim-bar">
+          <span class="t">Комплектация</span>
+          <div class="seg" role="group" aria-label="Комплектация" id="trims"></div>
+        </div>
+        <div class="models" id="models-list"></div>
+        <p class="note">Под заказ: удлинённый корпус под длинный кузов, зимняя доработка Eberspächer (отопление и горячая вода, оригинал из Германии), дизельная плита вместо газовой, комплектация без кондиционера. Литиевая батарея подбирается отдельно. Цену под ключ (модуль, доставка, растаможка) считаем после подбора.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipment">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Комплектация</span>
+        <h2>Что входит в модуль</h2>
+        <p class="lead">Комплектация 2026 года, одинаковая для обоих корпусов. Батарея не входит и подбирается отдельно.</p>
+      </div>
+      <div class="sec-body equip">
+        <div class="eq"><h3>Корпус</h3><ul>
+          <li>Стеклопластиковые сэндвич-панели, глянцевая поверхность</li>
+          <li>Утеплитель XPS для эксплуатации в любой сезон</li>
+          <li>Герметик Sikaflex-521 UV по всем швам<span class="brand">Sika</span></li>
+          <li>5 окон с занавесками и москитными сетками<span class="brand">SANJO</span></li>
+          <li>Двухслойная дверь с москитной сеткой<span class="brand">SANJO</span></li>
+          <li>Цвет корпуса: белый, чёрный или серый. Интерьер светлый или тёмный</li>
+          <li>Складная лестница на 3 ступени</li>
+        </ul></div>
+        <div class="eq"><h3>Жилая зона</h3><ul>
+          <li>Спальное место над кабиной</li>
+          <li>Диван с регулируемым столом</li>
+          <li>Навесные шкафы</li>
+          <li>Аудиосистема: 2 динамика внутри, 2 снаружи</li>
+        </ul></div>
+        <div class="eq"><h3>Кухня</h3><ul>
+          <li>Двухконфорочная плита<span class="brand">Dometic</span></li>
+          <li>Мойка, вытяжка, микроволновая печь</li>
+          <li>Холодильник 100 л<span class="brand">Frosty</span></li>
+        </ul></div>
+        <div class="eq"><h3>Санузел и вода</h3><ul>
+          <li>Туалет с баком для отходов<span class="brand">Dometic</span></li>
+          <li>Раковина, душ, вытяжной вентилятор</li>
+          <li>Бак чистой воды 100 л, серой воды 60 л</li>
+          <li>Водопровод John Guest<span class="brand">John Guest</span></li>
+          <li>Тихий насос 12 В, наружный душ с горячей водой</li>
+        </ul></div>
+        <div class="eq"><h3>Электрика</h3><ul>
+          <li>Двунаправленный инвертор 220 В<span class="brand">Renogy</span></li>
+          <li>Зарядка DC-DC от машины с MPPT-контроллером<span class="brand">Renogy</span></li>
+          <li>Солнечные панели 600 Вт</li>
+          <li>Зарядка от сети 220 В</li>
+          <li>5 розеток, 2 беспроводные зарядки</li>
+          <li>Сенсорный экран управления</li>
+          <li>Внутреннее и наружное освещение</li>
+        </ul></div>
+        <div class="eq"><h3>Снаружи</h3><ul>
+          <li>Кондиционер на крыше 12 000 BTU<span class="brand">Truma</span></li>
+          <li>Дизельный отопитель и газовый водонагреватель</li>
+          <li>Электромаркиза 2,5 м<span class="brand">Green Giant</span></li>
+          <li>Электроопоры: модуль снимается за несколько минут</li>
+          <li>Задний ящик для инструмента</li>
+          <li>Траки для бездорожья</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="how">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Как устроен</span>
+        <h2>Снимается за несколько минут</h2>
+        <p class="lead">Модуль стоит в кузове и держится на штатных креплениях. На месте его можно снять на электроопорах и ездить на пикапе налегке.</p>
+      </div>
+      <div class="sec-body">
+        <ol class="steps">
+          <li><span class="n">01</span><div><h3>Ослабить крепления</h3><p>Отстегнуть стяжки модуля от кузова и отключить разъём питания от машины.</p></div></li>
+          <li><span class="n">02</span><div><h3>Поднять на опорах</h3><p>С пульта четыре электроопоры поднимают модуль над кузовом, по очереди или все сразу.</p></div></li>
+          <li><span class="n">03</span><div><h3>Выехать из-под модуля</h3><p>Задний борт открыт или снят, пикап медленно выезжает вперёд. Модуль остаётся стоять на опорах.</p></div></li>
+          <li><span class="n">04</span><div><h3>Опустить и жить</h3><p>Опускаете модуль пониже для удобного входа. Чтобы поставить обратно, всё то же в обратном порядке.</p></div></li>
+        </ol>
+        <h3 style="margin:36px 0 14px">Видео</h3>
+        <div class="vids" id="videos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="power">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Автономность</span>
+        <h2>Свет, вода и тепло без розетки</h2>
+        <p class="lead">Модуль заряжает батарею тремя способами и работает автономно несколько дней.</p>
+      </div>
+      <div class="sec-body">
+        <div class="power">
+          <div class="opt"><span class="tag">Солнце</span><h3>Панели 600 Вт</h3><p>Днём заряжают батарею сами, ничего включать не нужно.</p></div>
+          <div class="opt"><span class="tag">В дороге</span><h3>Зарядка от машины</h3><p>Пока едете, DC-DC зарядник Renogy подзаряжает батарею от генератора пикапа.</p></div>
+          <div class="opt"><span class="tag">Стоянка</span><h3>Сеть 220 В</h3><p>Подключили кабель к розетке: батарея заряжается, розетки и кондиционер работают от сети.</p></div>
+        </div>
+        <div class="equip" style="margin-top:28px">
+          <div class="eq"><h3>Батарея</h3><ul>
+            <li>Литиевая LiFePO4 с Bluetooth-контролем, заряд видно в телефоне</li>
+            <li>Ёмкость подбираем под ваши поездки</li>
+            <li>Инвертор даёт обычные 220 В в розетках</li>
+          </ul></div>
+          <div class="eq"><h3>Зимой</h3><ul>
+            <li>Дизельный отопитель на зимней солярке</li>
+            <li>Литий не заряжается ниже 0 °C, отсек батареи держим в тепле</li>
+            <li>На стоянке без отопления воду сливаем</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Подбор</span>
+        <h2>Подойдёт ли на ваш пикап</h2>
+        <p class="lead">Главное: длина кузова, ширина между арками и грузоподъёмность. Модуль весит около 850 кг сухим.</p>
+      </div>
+      <div class="sec-body">
+        <div class="tbl-wrap"><table class="fit">
+          <thead><tr><th>Пикап</th><th>Модель</th><th>Что учесть</th></tr></thead>
+          <tbody>
+            <tr><td>RAM 1500, Ford F-150, Toyota Tundra, Silverado 1500</td><td><b>Hao Yu 2300</b></td><td>Рекомендуем пневмоподушки на заднюю ось</td></tr>
+            <tr><td>RAM 2500, Ford F-250, Silverado/Sierra 2500HD</td><td><b>Hao Yu 2300</b></td><td>Запас по грузоподъёмности, доработки не нужны</td></tr>
+            <tr><td>RAM 1500 с RamBox</td><td><b>Hao Yu RamBox</b></td><td>Низ около 1 240 мм под проём 1 270 мм. Кузов 5'7": корпус 2100, кузов 6'4": корпус 2300</td></tr>
+            <tr><td>Hilux, Ranger, D-Max, Amarok, L200, Musso</td><td><b>Hao Yu 2100</b></td><td>Нужен замер кузова</td></tr>
+            <tr><td>УАЗ Профи, Land Cruiser 79, шасси с рамой</td><td><b>Hao Yu Flatbed</b></td><td>Родной кузов снимается, нужны замеры рамы и кабины</td></tr>
+          </tbody>
+        </table></div>
+        <div class="measure">
+          <div class="eq"><h3>Что замерить</h3><ul>
+            <li>Длину кузова по полу при закрытом борте</li>
+            <li>Ширину между колёсными арками</li>
+            <li>Высоту от пола кузова до крыши кабины</li>
+            <li>Грузоподъёмность с наклейки в проёме водительской двери</li>
+          </ul></div>
+          <div class="eq"><h3>Длина и свес</h3><ul>
+            <li>Часть в кузове: 2300 мм (2100 у младшей модели)</li>
+            <li>Часть над кабиной: 1600 мм</li>
+            <li>При коротком кузове модуль опирается на откинутый задний борт</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Фото</span>
+        <h2>Цвета и отделка</h2>
+        <p class="lead">Корпус чёрный, серый или белый, интерьер тёмный, серый или светлый с деревом. Цвет выбирается при заказе, комплектация одинаковая.</p>
+      </div>
+      <div class="sec-body">
+        <div class="finish"><h3>Чёрный корпус, тёмный интерьер</h3><div class="gallery"><figure><img src="img/g/black-ext-1.webp" alt="Hao Yu 2300 на RAM" loading="lazy"><figcaption>Hao Yu 2300 на RAM</figcaption></figure><figure><img src="img/g/black-ext-2.webp" alt="С маркизой" loading="lazy"><figcaption>С маркизой</figcaption></figure><figure><img src="img/g/black-ext-3.webp" alt="Вид сзади" loading="lazy"><figcaption>Вид сзади</figcaption></figure><figure><img src="img/g/black-int-1.webp" alt="Жилая зона" loading="lazy"><figcaption>Жилая зона</figcaption></figure><figure><img src="img/g/black-int-2.webp" alt="Спальное место над кабиной" loading="lazy"><figcaption>Спальное место над кабиной</figcaption></figure><figure><img src="img/g/black-int-3.webp" alt="Кухня" loading="lazy"><figcaption>Кухня</figcaption></figure></div></div>
+        <div class="finish"><h3>Серый корпус, серый интерьер</h3><div class="gallery g3"><figure><img src="img/g/grey-ext-1.webp" alt="Hao Yu 2100 на Toyota Hilux" loading="lazy"><figcaption>Hao Yu 2100 на Toyota Hilux</figcaption></figure><figure><img src="img/g/grey-int-1.webp" alt="Жилая зона" loading="lazy"><figcaption>Жилая зона</figcaption></figure><figure><img src="img/g/grey-int-2.webp" alt="Обеденная зона" loading="lazy"><figcaption>Обеденная зона</figcaption></figure></div></div>
+        <div class="finish"><h3>Белый корпус, светлый интерьер с деревом</h3><div class="gallery g3"><figure><img src="img/g/white-ext-1.webp" alt="Hao Yu 2100 на Ford Ranger" loading="lazy"><figcaption>Hao Yu 2100 на Ford Ranger</figcaption></figure><figure><img src="img/g/white-int-1.webp" alt="Светлый интерьер" loading="lazy"><figcaption>Светлый интерьер</figcaption></figure><figure><img src="img/g/white-int-2.webp" alt="Кухня" loading="lazy"><figcaption>Кухня</figcaption></figure></div></div>
+        <div class="finish"><h3>Hao Yu Flatbed, модуль на раме</h3><div class="gallery"><figure><img src="img/g/flat-ext-1.webp" alt="Модуль на раме, вид сбоку" loading="lazy"><figcaption>Вид сбоку</figcaption></figure><figure><img src="img/g/flat-ext-2.webp" alt="Модуль на раме, вид спереди" loading="lazy"><figcaption>Спереди</figcaption></figure><figure><img src="img/g/flat-ext-3.webp" alt="Модуль на раме, вид сзади" loading="lazy"><figcaption>Сзади</figcaption></figure><figure><img src="img/g/flat-int-1.webp" alt="Жилая зона модуля на раме" loading="lazy"><figcaption>Жилая зона</figcaption></figure><figure><img src="img/g/flat-int-2.webp" alt="Кухня модуля на раме" loading="lazy"><figcaption>Кухня</figcaption></figure><figure><img src="img/g/flat-int-3.webp" alt="Санузел модуля на раме" loading="lazy"><figcaption>Санузел</figcaption></figure></div></div>
+        <div class="finish"><h3>Детали</h3><div class="gallery g3"><figure><img src="img/g/bath.webp" alt="Санузел" loading="lazy"><figcaption>Санузел</figcaption></figure><figure><img src="img/g/panel.webp" alt="Панель управления" loading="lazy"><figcaption>Панель управления</figcaption></figure><figure><img src="img/g/white-ext-2.webp" alt="Задняя дверь и лестница" loading="lazy"><figcaption>Задняя дверь и лестница</figcaption></figure></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Поставка</span>
+        <h2>Под ключ от заказа до получения</h2>
+        <p class="lead">Берём на себя подбор, производство, доставку из Китая и таможенное оформление.</p>
+      </div>
+      <div class="sec-body">
+        <ol class="steps">
+          <li><span class="n">01</span><div><h3>Заявка и подбор</h3><p>Подбираем корпус и комплектацию под ваш пикап, фиксируем стоимость.</p></div></li>
+          <li><span class="n">02</span><div><h3>Предоплата и производство</h3><p>Предоплата 30%, завод изготавливает модуль под заказ. Обычно около 60 рабочих дней.</p></div></li>
+          <li><span class="n">03</span><div><h3>Доставка из Китая</h3><p>Через пункт пропуска Торугарт, около 20 дней. В период китайского Нового года сроки сдвигаются.</p></div></li>
+          <li><span class="n">04</span><div><h3>Таможенное оформление</h3><p>Растаможиваем модуль в Кыргызстане, на территории ЕАЭС.</p></div></li>
+          <li><span class="n">05</span><div><h3>Получение</h3><p>Самовывоз в Бишкеке или доставка в Казахстан, Россию и Беларусь. Покажем, как пользоваться модулем.</p></div></li>
+        </ol>
+        <div class="options">
+          <div class="opt"><span class="tag">Кыргызстан</span><h3>Самовывоз в Бишкеке</h3><p>Получаете растаможенный модуль в Бишкеке. Клиенты из Казахстана и России тоже могут забрать модуль сами.</p></div>
+          <div class="opt"><span class="tag">Казахстан · Россия · Беларусь</span><h3>Доставка до вашего города</h3><p>Отправляем модуль по странам ЕАЭС. Повторная растаможка не нужна: модуль уже оформлен в ЕАЭС. Стоимость доставки рассчитываем отдельно.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">О компании</span>
+        <h2>Официальный представитель в Кыргызстане</h2>
+      </div>
+      <div class="sec-body about">
+        <div class="facts">
+          <div class="fact"><h3>Официальный представитель Hao Yu Campers</h3><p>Работаем с заводом напрямую. Клиентов из Кыргызстана, Казахстана и России завод направляет к нам.</p></div>
+          <div class="fact"><h3>Поставка под ключ</h3><p>Одна точка ответственности на всём пути: от подбора до передачи модуля.</p></div>
+          <div class="fact"><h3>Страны ЕАЭС</h3><p>Модуль, растаможенный в Кыргызстане, едет в Казахстан, Россию и Беларусь без повторной растаможки.</p></div>
+          <div class="fact"><h3>Гарантия завода</h3><p>Каркас и композитные панели — 3 года, кондиционер, холодильник и остальное оборудование — 1 год. Гарантийные запчасти завод присылает за свой счёт, вопросы решаем мы.</p></div>
+        </div>
+        <a class="letter" href="img/letter.jpg" target="_blank" rel="noopener" aria-label="Открыть письмо о представительстве">
+          <img src="img/letter.jpg" alt="Письмо Haoyu Outdoor Sports Products (Weihai) Co., Ltd о назначении официального представителя в Кыргызстане" loading="lazy">
+          <p><b>Письмо завода о представительстве</b><br>Li Igor Igorevich, Кыргызская Республика. Действует с 13.12.2026 по 13.12.2027. Нажмите, чтобы открыть.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Вопросы</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="sec-body faq">
+        <details><summary>Какие документы нужны на границе?</summary><p>Копия ГТД о растаможке в Кыргызстане и договор купли-продажи. Этого достаточно для въезда в Казахстан, Россию и Беларусь.</p></details>
+        <details><summary>Как проходит оплата?</summary><p>Предоплата 30% для запуска производства, остаток перед отгрузкой. Работаем по договору, на всех этапах присылаем фото и видео с завода.</p></details>
+        <details><summary>Можно посмотреть модуль вживую?</summary><p>Да, модуль стоит в Бишкеке. Покажем, как он снимается и как работает электрика, вода и отопление.</p></details>
+        <details><summary>Сколько стоит модуль?</summary><p>Цена зависит от корпуса, комплектации и вашего пикапа. Напишите нам, и мы рассчитаем стоимость под ключ: модуль, доставка из Китая и растаможка.</p></details>
+        <details><summary>Подойдёт ли модуль на мой пикап?</summary><p>Hao Yu 2100 подходит для среднеразмерных пикапов (Hilux, Ranger, D-Max, Amarok, L200), Hao Yu 2300 для полноразмерных (RAM, F-150, Tundra, Silverado). Пришлите марку, модель, год и замеры кузова: длину по полу и ширину между арками. Подтвердим совместимость с заводом.</p></details>
+        <details><summary>Нужно ли регистрировать модуль?</summary><p>Нет. Модуль считается перевозимым грузом, на учёт в ГАИ/ГИБДД его не ставят. На пикапы 1500-го класса рекомендуем пневмоподушки на заднюю ось.</p></details>
+        <details><summary>Какие налоги при ввозе в Россию, Казахстан или Беларусь?</summary><p>Модуль растаможен в ЕАЭС, поэтому пошлины, акциза и утильсбора нет. Физлицу для личного пользования платить ничего не нужно. Компании и ИП платят НДС своей страны через налоговую.</p></details>
+        <details><summary>Входит ли батарея?</summary><p>Нет, литиевая батарея подбирается отдельно под ваш сценарий. Поможем с выбором и установкой.</p></details>
+        <details><summary>Можно ли купить напрямую у завода?</summary><p>Клиентов из Кыргызстана, Казахстана и России завод направляет к официальному представителю, то есть к нам.</p></details>
+        <details><summary>Как получить модуль в Казахстане или России?</summary><p>Два варианта: забрать самостоятельно в Бишкеке или заказать доставку до вашего города. Модуль растаможен в ЕАЭС, повторное оформление не требуется.</p></details>
+        <details><summary>Сколько занимает поставка?</summary><p>Производство около 60 рабочих дней и доставка около 20 дней, обычно 3–4 месяца от предоплаты. Китайский Новый год добавляет 2–3 недели. Точный срок называем при заказе.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap sec">
+      <div class="sec-head">
+        <span class="label">Контакты</span>
+        <h2>Расчёт стоимости</h2>
+        <p class="lead">Напишите марку и модель пикапа. Подберём корпус и комплектацию и пришлём расчёт.</p>
+      </div>
+      <div class="sec-body ch-list" id="channels"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo-sm">HAO YU <span>KG</span></span>
+    <span>Официальный представитель Hao Yu Campers в Кыргызстане</span>
+    <span>Производитель: Haoyu Outdoor Sports Goods (Weihai) Co., Ltd., Китай</span>
+  </div>
+</footer>
+
+<a class="btn btn-gold fab js-wa" href="#contacts">WhatsApp</a>
+
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('site-data').textContent);
+  var c = data.contacts;
+  var waNum = (c.whatsapp || '').replace(/\D/g, '');
+  var tg = (c.telegram || '').replace(/^@/, '');
+  var trim = data.trims[0];
+  function waLink(text) { return waNum ? 'https://wa.me/' + waNum + (text ? '?text=' + encodeURIComponent(text) : '') : '#contacts'; }
+  function ext(a) { if (waNum) { a.target = '_blank'; a.rel = 'noopener'; } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+
+  document.querySelectorAll('.js-wa').forEach(function (a) { a.href = waLink('Здравствуйте! Интересует жилой модуль для пикапа.'); ext(a); });
+
+  var seg = document.getElementById('trims');
+  if (data.trims.length < 2) seg.parentNode.hidden = true;
+  seg.innerHTML = data.trims.map(function (t, i) {
+    return '<button type="button" id="trim-' + t.id + '" data-trim="' + t.id + '" aria-pressed="' + (i === 0) + '">' + esc(t.label) + '</button>';
+  }).join('');
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    trim = data.trims.find(function (t) { return t.id === b.dataset.trim; });
+    seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  
+  render();
+  });
+
+  var list = document.getElementById('models-list');
+  function render() {
+    list.innerHTML = data.models.map(function (m) {
+      var p = m.name.split(' ');
+      var specs = m.specs.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('');
+      var items = trim.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+      var ask = waLink('Здравствуйте! Интересует ' + m.name + ', комплектация «' + trim.label + '». Мой пикап: ');
+      return '<article class="model">' +
+        '<div class="shot"><img id="shot-' + esc(m.id) + '" src="' + esc(m.renders[0].src) + '" alt="' + esc(m.name) + ' на ' + esc(m.renders[0].label) + '"></div>' +
+        '<div class="thumbs" data-model="' + esc(m.id) + '">' + m.renders.map(function (r, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-src="' + esc(r.src) + '" data-label="' + esc(r.label) + '" aria-label="' + esc(r.label) + '"><img src="' + esc(r.src) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' +
+        '<div class="model-body">' +
+          '<h3 class="model-name">' + esc(p[0]) + ' <span>' + esc(p.slice(1).join(' ')) + '</span></h3>' +
+          '<p class="fits">' + esc(m.fits || '') + '</p>' +
+          '<div class="plan-img"><img src="' + esc(m.layout) + '" alt="Планировка ' + esc(m.name) + '" loading="lazy"></div>' +
+          '<dl class="specs">' + specs + '</dl>' +
+          '<div style="display:grid;gap:10px"><span class="trim-head">' + esc(trim.label) + '</span><ul class="trim-list">' + items + '</ul></div>' +
+          '<div class="model-foot"><span class="price">Цена: <b>по запросу</b></span>' +
+          '<a class="btn btn-gold btn-sm" href="' + ask + '"' + (waNum ? ' target="_blank" rel="noopener"' : '') + '>Запросить расчёт</a></div>' +
+        '</div></article>';
+    }).join('');
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.thumbs button'); if (!b) return;
+    var box = b.parentNode, id = box.dataset.model, m = data.models.find(function (x) { return x.id === id; });
+    box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    var img = document.getElementById('shot-' + id); img.src = b.dataset.src; img.alt = m.name + ' на ' + b.dataset.label;
+  });
+  render();
+
+  function row(lbl, val, href, btn) {
+    var v = val ? '<div class="val">' + esc(val) + '</div>' : '<div class="val empty">будет добавлен</div>';
+    var action = !btn ? '<span></span>' : href
+      ? '<a class="btn btn-gold btn-sm go" href="' + href + '" target="_blank" rel="noopener">' + btn + '</a>'
+      : '<span class="btn btn-gold btn-sm go" aria-disabled="true">' + btn + '</span>';
+    return '<div class="ch"><div style="min-width:0"><div class="lbl">' + lbl + '</div>' + v + '</div>' + action + '</div>';
+  }
+
+  var vbox = document.getElementById('videos');
+  if (vbox) vbox.innerHTML = (data.videos || []).map(function (v) {
+    var ok = /^https:\/\/(www\.)?(youtube\.com|youtu\.be|instagram\.com)\//.test(v.url || ''); var ig = /instagram\.com/.test(v.url || '');
+    return ok
+      ? '<a class="vid" href="' + esc(v.url) + '" target="_blank" rel="noopener"><span class="play">PLAY</span><h3>' + esc(v.title) + '</h3><span>' + (ig ? 'Смотреть в Instagram' : 'Смотреть на YouTube') + '</span></a>'
+      : '<div class="vid soon"><span class="play">PLAY</span><h3>' + esc(v.title) + '</h3><span>Видео скоро появится</span></div>';
+  }).join('').split('PLAY').join('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>');
+
+  document.getElementById('channels').innerHTML =
+    row('WhatsApp', c.whatsapp, waNum ? waLink('Здравствуйте! Интересует жилой модуль для пикапа.') : '', 'Написать') +
+    row('Telegram', tg ? '@' + tg : '', tg ? 'https://t.me/' + tg : '', 'Открыть') +
+    row('Город', c.city, '', '');
+})();
+</script>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+  var mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', function () {
+    // Плавный скролл
+    var lenis = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ duration: 1.1, anchors: { offset: -72 } });
+      lenis.on('scroll', ScrollTrigger.update);
+      var tick = function (t) { lenis.raf(t * 1000); };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
+    // Первый экран
+    var h1 = document.querySelector('.hero h1');
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.hero-img', { scale: 1.12, opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
+      .from('.hero-logo', { y: 24, opacity: 0, duration: .8 }, .2);
+    var split = null;
+    if (h1 && window.SplitText) {
+      split = SplitText.create(h1, { type: 'lines,words', linesClass: 'split-line', autoSplit: true,
+        onSplit: function (self) { return tl.from(self.words, { yPercent: 110, opacity: 0, duration: .9, stagger: .035 }, .35); } });
+    } else if (h1) {
+      tl.from(h1, { y: 30, opacity: 0, duration: .9 }, .35);
+    }
+    tl.from('.hero .rep, .hero-actions > *, .countries span', { y: 18, opacity: 0, duration: .7, stagger: .06 }, .8);
+    gsap.to('.hero-img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    // Заголовки разделов
+    gsap.utils.toArray('.sec-head').forEach(function (h) {
+      gsap.from(h.children, { y: 32, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out',
+        scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
+    });
+    // Карточки и блоки
+    ScrollTrigger.batch('.sec-body > *:not(.models):not(.vids), .models > *, .vids > *', {
+      start: 'top 90%', once: true,
+      onEnter: function (els) { gsap.from(els, { y: 40, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', overwrite: true }); }
+    });
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    return function () { if (lenis) lenis.destroy(); if (split) split.revert(); };
+  });
+})();
+</script>
+
+</body></html>
